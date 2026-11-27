@@ -1,0 +1,79 @@
+const SUBJECT_LABELS = {
+  math: "数学",
+};
+
+const EDITION_LABELS = {
+  renjiaoban: "人教版",
+};
+
+const GRADE_NUMBER_LABELS = {
+  1: "一",
+  2: "二",
+  3: "三",
+  4: "四",
+  5: "五",
+  6: "六",
+};
+
+const CHINESE_UNIT_NUMBERS = {
+  零: 0,
+  一: 1,
+  二: 2,
+  两: 2,
+  三: 3,
+  四: 4,
+  五: 5,
+  六: 6,
+  七: 7,
+  八: 8,
+  九: 9,
+  十: 10,
+};
+
+export function subjectLabel(subjectKey) {
+  return SUBJECT_LABELS[subjectKey] ?? subjectKey;
+}
+
+export function editionLabel(editionKey) {
+  return EDITION_LABELS[editionKey] ?? editionKey;
+}
+
+export function gradeVolumeLabel(gradeVolumeKey) {
+  const match = /^grade-(\d+)-([ABab])$/.exec(gradeVolumeKey);
+  if (!match) {
+    return gradeVolumeKey;
+  }
+  const gradeNumber = Number(match[1]);
+  const gradeText = GRADE_NUMBER_LABELS[gradeNumber] ?? String(gradeNumber);
+  const volumeText = match[2].toUpperCase() === "A" ? "上" : "下";
+  return `${gradeText}年级${volumeText}`;
+}
+
+export function unitSortKey(unitFolderName) {
+  const match = /^第([零一二三四五六七八九十两\d]+)单元/.exec(unitFolderName);
+  if (!match) {
+    return Number.MAX_SAFE_INTEGER;
+  }
+  const rawNumber = match[1];
+  if (/^\d+$/.test(rawNumber)) {
+    return Number(rawNumber);
+  }
+  return CHINESE_UNIT_NUMBERS[rawNumber] ?? Number.MAX_SAFE_INTEGER;
+}
+
+export function unitTitle(unitFolderName) {
+  const separatorIndex = unitFolderName.indexOf("-");
+  if (separatorIndex === -1) {
+    return unitFolderName;
+  }
+  return unitFolderName.slice(separatorIndex + 1);
+}
+
+export function lessonTitle(lessonFileName) {
+  const withoutExtension = lessonFileName.replace(/\.html$/i, "");
+  return withoutExtension.replace(/^\d+-/, "");
+}
+
+export function compareNatural(left, right) {
+  return left.localeCompare(right, "zh-CN", { numeric: true, sensitivity: "base" });
+}

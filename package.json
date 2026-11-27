@@ -1,0 +1,13 @@
+{
+  "name": "think-pocket",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "catalog": "node scripts/catalog.mjs",
+    "thumbs": "node scripts/thumbs.mjs",
+    "build:data": "npm run catalog && npm run thumbs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

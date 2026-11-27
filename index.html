@@ -277,6 +277,17 @@
       color: var(--ink-muted);
     }
 
+    .course-list__link--static {
+      border-left-color: transparent;
+      cursor: default;
+    }
+
+    .course-list__link--static:hover {
+      border-left-color: transparent;
+      background: transparent;
+      padding-left: 16px;
+    }
+
     .section__more {
       margin: 24px 0 0;
     }
@@ -361,34 +372,13 @@
     <section id="featured" class="section section--featured" aria-labelledby="featured-title">
       <div class="section__inner">
         <h2 id="featured-title" class="section__title">精选课件</h2>
-        <p class="section__desc">从人教版一年级下册单元中挑选，可直接打开上课。</p>
-        <ul class="course-list">
+        <p class="section__desc">由目录脚本从现有课件自动挑选，可直接打开上课。</p>
+        <ul id="featured-list" class="course-list" aria-live="polite">
           <li class="course-list__item">
-            <a
-              class="course-list__link"
-              href="./database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/01-认识平面图形.html"
-            >
-              <span class="course-list__title">认识平面图形</span>
-              <span class="course-list__meta">数学 / 人教版 / 一年级下 / 第一单元</span>
-            </a>
-          </li>
-          <li class="course-list__item">
-            <a
-              class="course-list__link"
-              href="./database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/02-平面图形的拼组.html"
-            >
-              <span class="course-list__title">平面图形的拼组</span>
-              <span class="course-list__meta">数学 / 人教版 / 一年级下 / 第一单元</span>
-            </a>
-          </li>
-          <li class="course-list__item">
-            <a
-              class="course-list__link"
-              href="./database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/03-七巧板.html"
-            >
-              <span class="course-list__title">七巧板</span>
-              <span class="course-list__meta">数学 / 人教版 / 一年级下 / 第一单元</span>
-            </a>
+            <span class="course-list__link course-list__link--static">
+              <span class="course-list__title">正在加载精选…</span>
+              <span class="course-list__meta">读取 data/courseware-index.json</span>
+            </span>
           </li>
         </ul>
         <p class="section__more">
@@ -414,5 +404,45 @@
       <span>静态教学资源</span>
     </div>
   </footer>
+  <script>
+    (function loadFeaturedLessons() {
+      const listElement = document.getElementById("featured-list");
+      if (!listElement) {
+        return;
+      }
+
+      fetch("./data/courseware-index.json")
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("index missing");
+          }
+          return response.json();
+        })
+        .then(function (payload) {
+          const featuredLessons = payload.featuredLessons || [];
+          if (featuredLessons.length === 0) {
+            listElement.innerHTML =
+              '<li class="course-list__item"><span class="course-list__link course-list__link--static"><span class="course-list__title">暂无精选</span><span class="course-list__meta">请先运行 npm run catalog</span></span></li>';
+            return;
+          }
+          listElement.innerHTML = featuredLessons
+            .map(function (lesson) {
+              return (
+                '<li class="course-list__item">' +
+                '<a class="course-list__link" href="./' + lesson.path + '">' +
+                '<span class="course-list__title">' + lesson.title + "</span>" +
+                '<span class="course-list__meta">' + lesson.meta + "</span>" +
+                "</a></li>"
+              );
+            })
+            .join("");
+        })
+        .catch(function () {
+          listElement.innerHTML =
+            '<li class="course-list__item"><span class="course-list__link course-list__link--static"><span class="course-list__title">无法加载精选</span><span class="course-list__meta">请用静态服务打开，并生成 data/courseware-index.json</span></span></li>';
+        });
+    })();
+  </script>
 </body>
 </html>
+
