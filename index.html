@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>思维口袋</title>
+  <meta name="description" content="面向课堂的交互课件与实验器材静态资源库" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-blue: #3b7ddd;
+      --brand-blue-soft: #5b8def;
+      --ink: #2c3a4a;
+      --ink-muted: #5a6b7d;
+      --paper: #eef3f9;
+      --paper-deep: #e3ebf5;
+      --surface: #f8fafc;
+      --line: #c8d5e6;
+      --focus-ring: #3b7ddd;
+      --max-width: 720px;
+      --nav-height: 56px;
+      --font-brand: "ZCOOL XiaoWei", "Noto Sans SC", sans-serif;
+      --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --reveal-ms: 520ms;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(180deg, rgba(238, 243, 249, 0.92) 0%, rgba(227, 235, 245, 0.96) 100%),
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: auto, 28px 28px, 28px 28px;
+      background-position: 0 0, -1px -1px, -1px -1px;
+    }
+
+    a {
+      color: var(--brand-blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      color: var(--brand-blue-soft);
+    }
+
+    a:focus-visible,
+    .button:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--paper) 82%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    }
+
+    .site-header__inner,
+    .section__inner,
+    .site-footer__inner {
+      width: min(100% - 40px, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .site-logo {
+      font-family: var(--font-brand);
+      font-size: 1.25rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .site-logo:hover {
+      color: var(--brand-blue);
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    .site-nav a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .site-nav a:hover {
+      color: var(--brand-blue);
+    }
+
+    .hero {
+      padding: clamp(48px, 12vh, 96px) 0 clamp(40px, 8vh, 72px);
+    }
+
+    .hero__brand {
+      margin: 0 0 20px;
+      font-family: var(--font-brand);
+      font-size: clamp(3rem, 10vw, 4.75rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      animation: brand-in var(--reveal-ms) var(--ease-out) both;
+    }
+
+    .hero__lead {
+      margin: 0 0 32px;
+      max-width: 28em;
+      font-size: 1.0625rem;
+      color: var(--ink-muted);
+      animation: brand-in var(--reveal-ms) var(--ease-out) 80ms both;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      animation: brand-in var(--reveal-ms) var(--ease-out) 140ms both;
+    }
+
+    @keyframes brand-in {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .button--primary {
+      background: var(--brand-blue);
+      color: #fff;
+    }
+
+    .button--primary:hover {
+      background: var(--brand-blue-soft);
+      color: #fff;
+    }
+
+    .button--secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .button--secondary:hover {
+      border-color: var(--brand-blue-soft);
+      color: var(--brand-blue);
+    }
+
+    .section {
+      padding: 48px 0;
+    }
+
+    .section--featured {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+    }
+
+    .section__title {
+      margin: 0 0 8px;
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .section__desc {
+      margin: 0 0 28px;
+      color: var(--ink-muted);
+      font-size: 0.975rem;
+      max-width: 36em;
+    }
+
+    .course-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .course-list__item + .course-list__item {
+      border-top: 1px solid var(--line);
+    }
+
+    .course-list__link {
+      display: grid;
+      gap: 6px;
+      padding: 18px 12px 18px 16px;
+      text-decoration: none;
+      color: inherit;
+      border-left: 3px solid transparent;
+      transition: border-color 160ms ease, background-color 160ms ease, padding-left 160ms ease;
+    }
+
+    .course-list__link:hover {
+      border-left-color: var(--brand-blue);
+      background: color-mix(in srgb, var(--brand-blue) 6%, transparent);
+      padding-left: 20px;
+      color: inherit;
+    }
+
+    .course-list__title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .course-list__meta {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .section__more {
+      margin: 24px 0 0;
+    }
+
+    .section__more a {
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .section__more a:hover {
+      text-decoration: underline;
+    }
+
+    .lab-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      max-width: 36em;
+    }
+
+    .lab-panel p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    .site-footer {
+      padding: 32px 0 48px;
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+    }
+
+    .site-footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+
+    @media (max-width: 480px) {
+      .site-header__inner,
+      .section__inner,
+      .site-footer__inner {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .hero__actions {
+        width: 100%;
+      }
+
+      .hero__actions .button {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-logo" href="./">思维口袋</a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#featured">课件</a>
+        <a href="#lab">器材</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-brand">
+      <div class="section__inner">
+        <h1 id="hero-brand" class="hero__brand">思维口袋</h1>
+        <p class="hero__lead">面向课堂的交互课件与实验器材静态资源库</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#featured">浏览课件</a>
+          <a class="button button--secondary" href="./lab/">实验器材</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured" class="section section--featured" aria-labelledby="featured-title">
+      <div class="section__inner">
+        <h2 id="featured-title" class="section__title">精选课件</h2>
+        <p class="section__desc">从人教版一年级下册单元中挑选，可直接打开上课。</p>
+        <ul class="course-list">
+          <li class="course-list__item">
+            <a
+              class="course-list__link"
+              href="./database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/01-认识平面图形.html"
+            >
+              <span class="course-list__title">认识平面图形</span>
+              <span class="course-list__meta">数学 / 人教版 / 一年级下 / 第一单元</span>
+            </a>
+          </li>
+          <li class="course-list__item">
+            <a
+              class="course-list__link"
+              href="./database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/02-平面图形的拼组.html"
+            >
+              <span class="course-list__title">平面图形的拼组</span>
+              <span class="course-list__meta">数学 / 人教版 / 一年级下 / 第一单元</span>
+            </a>
+          </li>
+          <li class="course-list__item">
+            <a
+              class="course-list__link"
+              href="./database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/03-七巧板.html"
+            >
+              <span class="course-list__title">七巧板</span>
+              <span class="course-list__meta">数学 / 人教版 / 一年级下 / 第一单元</span>
+            </a>
+          </li>
+        </ul>
+        <p class="section__more">
+          <a href="./courseware/">查看全部课件</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="lab" class="section" aria-labelledby="lab-title">
+      <div class="section__inner">
+        <h2 id="lab-title" class="section__title">实验器材</h2>
+        <div class="lab-panel">
+          <p>课堂演示与探究用的器材组件说明，按需取用。</p>
+          <a class="button button--secondary" href="./lab/">进入器材区</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>思维口袋</span>
+      <span>静态教学资源</span>
+    </div>
+  </footer>
+</body>
+</html>
