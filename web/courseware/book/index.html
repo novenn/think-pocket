@@ -95,8 +95,8 @@
 <body>
   <main class="wrap">
     <div class="top">
-      <a class="brand" href="../">思维口袋</a>
-      <a class="crumbs" href="./">返回书目</a>
+      <a class="brand" href="../../">思维口袋</a>
+      <a class="crumbs" href="../">返回书目</a>
     </div>
     <h1 id="book-title">课件目录</h1>
     <p id="book-lead" class="lead"></p>
@@ -114,7 +114,7 @@
       if (!lesson.thumbnail) {
         return '<div class="lesson-thumb" aria-hidden="true"></div>';
       }
-      return `<div class="lesson-thumb"><img src="../${lesson.thumbnail}" alt="" loading="lazy" /></div>`;
+      return `<div class="lesson-thumb"><img src="../../${lesson.thumbnail}" alt="" loading="lazy" /></div>`;
     }
 
     function renderBook(book) {
@@ -128,7 +128,7 @@
           <ul class="lesson-list">
             ${unit.lessons.map((lesson) => `
               <li class="lesson-list__item">
-                <a class="lesson-link" href="../${lesson.path}">
+                <a class="lesson-link" href="../../${lesson.path}">
                   ${lessonThumb(lesson)}
                   <span class="lesson-title">${lesson.title}</span>
                 </a>
@@ -145,7 +145,7 @@
     if (!bookId) {
       statusElement.textContent = "缺少书目 id。请从课件书目页进入。";
     } else {
-      fetch(`../data/books/${encodeURIComponent(bookId)}.json`)
+      fetch(`../../data/books/${encodeURIComponent(bookId)}.json`)
         .then((response) => {
           if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);

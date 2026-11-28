@@ -3,10 +3,10 @@ import http from "node:http";
 import path from "node:path";
 import { chromium } from "playwright";
 import {
-  BOOKS_DATA_ROOT,
   INDEX_JSON_PATH,
   PROJECT_ROOT,
   THUMBNAILS_ROOT,
+  WEB_ROOT,
   thumbnailPathForLesson,
   toPosixRelative,
 } from "./lib/paths.mjs";
@@ -98,7 +98,7 @@ async function main() {
   }
 
   const indexPayload = await readJson(INDEX_JSON_PATH);
-  const server = await startStaticServer(PROJECT_ROOT, DEFAULT_PORT);
+  const server = await startStaticServer(WEB_ROOT, DEFAULT_PORT);
   const baseUrl = `http://127.0.0.1:${DEFAULT_PORT}`;
   let browser;
   try {
@@ -118,12 +118,12 @@ async function main() {
 
   try {
     for (const bookSummary of indexPayload.books) {
-      const bookJsonPath = path.join(PROJECT_ROOT, bookSummary.dataFile);
+      const bookJsonPath = path.join(WEB_ROOT, bookSummary.dataFile);
       const book = await readJson(bookJsonPath);
 
       for (const unit of book.units) {
         for (const lesson of unit.lessons) {
-          const htmlAbsolute = path.join(PROJECT_ROOT, lesson.path);
+          const htmlAbsolute = path.join(WEB_ROOT, lesson.path);
           const thumbnailAbsolute = thumbnailPathForLesson(book.id, unit.folder, lesson.file);
 
           if (await shouldSkipScreenshot(htmlAbsolute, thumbnailAbsolute, force)) {
@@ -173,7 +173,7 @@ async function main() {
     indexPayload.generatedAt = new Date().toISOString();
     indexPayload.featuredLessons = [];
     for (const bookSummary of indexPayload.books) {
-      const book = await readJson(path.join(PROJECT_ROOT, bookSummary.dataFile));
+      const book = await readJson(path.join(WEB_ROOT, bookSummary.dataFile));
       for (const unit of book.units) {
         for (const lesson of unit.lessons) {
           if (indexPayload.featuredLessons.length >= 3) {

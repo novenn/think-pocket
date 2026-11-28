@@ -107,7 +107,7 @@
     function renderBooks(books) {
       bookListElement.innerHTML = books.map((book) => `
         <li>
-          <a class="book-card" href="./book.html?id=${encodeURIComponent(book.id)}">
+          <a class="book-card" href="./book/?id=${encodeURIComponent(book.id)}">
             ${coverHtml(book)}
             <div class="book-card__body">
               <div class="book-card__title">${book.subjectLabel} · ${book.gradeVolumeLabel}</div>

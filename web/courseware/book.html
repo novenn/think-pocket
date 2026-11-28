@@ -3,160 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>课件目录 · 思维口袋</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --brand-blue: #3b7ddd;
-      --brand-blue-soft: #5b8def;
-      --ink: #2c3a4a;
-      --ink-muted: #5a6b7d;
-      --paper: #eef3f9;
-      --line: #c8d5e6;
-      --surface: #f8fafc;
-      --font-brand: "ZCOOL XiaoWei", "Noto Sans SC", sans-serif;
-      --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-      --max-width: 820px;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: var(--font-body);
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.6;
-    }
-    a { color: var(--brand-blue); text-decoration: none; }
-    a:hover { color: var(--brand-blue-soft); }
-    a:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
-    .wrap { width: min(100% - 40px, var(--max-width)); margin: 0 auto; padding: 40px 0 64px; }
-    .top {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-    .brand {
-      font-family: var(--font-brand);
-      font-size: 1.125rem;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-    }
-    .brand:hover { color: var(--brand-blue); }
-    .crumbs { color: var(--ink-muted); font-size: 0.875rem; }
-    h1 { margin: 20px 0 8px; font-size: 1.75rem; }
-    .lead { margin: 0 0 28px; color: var(--ink-muted); }
-    .status { color: var(--ink-muted); }
-    .unit { margin: 0 0 28px; }
-    .unit__title {
-      margin: 0 0 10px;
-      font-size: 1.125rem;
-      font-weight: 700;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-    }
-    .lesson-list { list-style: none; margin: 0; padding: 0; }
-    .lesson-list__item + .lesson-list__item { border-top: 1px solid var(--line); }
-    .lesson-link {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 14px;
-      align-items: center;
-      padding: 12px 4px;
-      color: inherit;
-    }
-    .lesson-link:hover { color: inherit; background: color-mix(in srgb, var(--brand-blue) 6%, transparent); }
-    .lesson-thumb {
-      width: 120px;
-      aspect-ratio: 16 / 9;
-      border: 1px solid var(--line);
-      border-radius: 2px;
-      background: color-mix(in srgb, var(--brand-blue) 8%, var(--surface));
-      overflow: hidden;
-    }
-    .lesson-thumb img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .lesson-title { font-weight: 600; }
-    @media (max-width: 560px) {
-      .lesson-link { grid-template-columns: 88px 1fr; gap: 10px; }
-      .lesson-thumb { width: 88px; }
-    }
-  </style>
+  <title>跳转中…</title>
+  <script>
+    (function () {
+      const query = window.location.search || "";
+      window.location.replace("./book/" + query);
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=./book/" />
 </head>
 <body>
-  <main class="wrap">
-    <div class="top">
-      <a class="brand" href="../">思维口袋</a>
-      <a class="crumbs" href="./">返回书目</a>
-    </div>
-    <h1 id="book-title">课件目录</h1>
-    <p id="book-lead" class="lead"></p>
-    <p id="status" class="status">正在加载…</p>
-    <div id="tree" hidden></div>
-  </main>
-  <script>
-    const statusElement = document.getElementById("status");
-    const treeElement = document.getElementById("tree");
-    const titleElement = document.getElementById("book-title");
-    const leadElement = document.getElementById("book-lead");
-    const bookId = new URLSearchParams(window.location.search).get("id");
-
-    function lessonThumb(lesson) {
-      if (!lesson.thumbnail) {
-        return '<div class="lesson-thumb" aria-hidden="true"></div>';
-      }
-      return `<div class="lesson-thumb"><img src="../${lesson.thumbnail}" alt="" loading="lazy" /></div>`;
-    }
-
-    function renderBook(book) {
-      document.title = `${book.subjectLabel} · ${book.gradeVolumeLabel} · 思维口袋`;
-      titleElement.textContent = `${book.subjectLabel} · ${book.gradeVolumeLabel}`;
-      leadElement.textContent = `${book.editionLabel} · ${book.lessonCount} 课时`;
-
-      treeElement.innerHTML = book.units.map((unit) => `
-        <section class="unit">
-          <h2 class="unit__title">${unit.folder}</h2>
-          <ul class="lesson-list">
-            ${unit.lessons.map((lesson) => `
-              <li class="lesson-list__item">
-                <a class="lesson-link" href="../${lesson.path}">
-                  ${lessonThumb(lesson)}
-                  <span class="lesson-title">${lesson.title}</span>
-                </a>
-              </li>
-            `).join("")}
-          </ul>
-        </section>
-      `).join("");
-
-      treeElement.hidden = false;
-      statusElement.hidden = true;
-    }
-
-    if (!bookId) {
-      statusElement.textContent = "缺少书目 id。请从课件书目页进入。";
-    } else {
-      fetch(`../data/books/${encodeURIComponent(bookId)}.json`)
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-          return response.json();
-        })
-        .then(renderBook)
-        .catch(() => {
-          statusElement.textContent = "无法加载该书目录。请确认 data/books 已生成，并用静态服务打开。";
-        });
-    }
-  </script>
+  <p><a href="./book/">进入课件目录</a></p>
 </body>
 </html>
