@@ -1,0 +1,104 @@
+{
+  "id": "math-renjiaoban-grade-1-B",
+  "subject": "math",
+  "subjectLabel": "数学",
+  "edition": "renjiaoban",
+  "editionLabel": "人教版",
+  "gradeVolume": "grade-1-B",
+  "gradeVolumeLabel": "一年级下",
+  "rootPath": "database/courseware/math/renjiaoban/grade-1-B",
+  "lessonCount": 12,
+  "coverThumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第一单元-认识平面图形/01-认识平面图形.png",
+  "units": [
+    {
+      "folder": "第一单元-认识平面图形",
+      "title": "认识平面图形",
+      "lessons": [
+        {
+          "file": "01-认识平面图形.html",
+          "title": "认识平面图形",
+          "path": "database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/01-认识平面图形.html",
+          "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第一单元-认识平面图形/01-认识平面图形.png"
+        },
+        {
+          "file": "02-平面图形的拼组.html",
+          "title": "平面图形的拼组",
+          "path": "database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/02-平面图形的拼组.html",
+          "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第一单元-认识平面图形/02-平面图形的拼组.png"
+        },
+        {
+          "file": "03-七巧板.html",
+          "title": "七巧板",
+          "path": "database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/03-七巧板.html",
+          "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第一单元-认识平面图形/03-七巧板.png"
+        },
+        {
+          "file": "04-整理和复习.html",
+          "title": "整理和复习",
+          "path": "database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/04-整理和复习.html",
+          "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第一单元-认识平面图形/04-整理和复习.png"
+        }
+      ]
+    },
+    {
+      "folder": "第二单元-20以内的退位减法",
+      "title": "20以内的退位减法",
+      "lessons": [
+        {
+          "file": "01-十几减9.html",
+          "title": "十几减9",
+          "path": "database/courseware/math/renjiaoban/grade-1-B/第二单元-20以内的退位减法/01-十几减9.html",
+          "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第二单元-20以内的退位减法/01-十几减9.png"
+        },
+        {
+          "file": "02-十几减8.html",
+          "title": "十几减8",
+          "path": "database/courseware/math/renjiaoban/grade-1-B/第二单元-20以内的退位减法/02-十几减8.html",
+          "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第二单元-20以内的退位减法/02-十几减8.png"
+        },
+        {
+          "file": "03-十几减7、6.html",
+          "title": "十几减7、6",
+          "path": "database/courseware/math/renjiaoban/grade-1-B/第二单元-20以内的退位减法/03-十几减7、6.html",
+          "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第二单元-20以内的退位减法/03-十几减7、6.png"
+        },
+        {
+          "file": "04-十几减5、4、3、2.html",
+          "title": "十几减5、4、3、2",
+          "path": "database/courseware/math/renjiaoban/grade-1-B/第二单元-20以内的退位减法/04-十几减5、4、3、2.html",
+          "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第二单元-20以内的退位减法/04-十几减5、4、3、2.png"
+        },
+        {
+          "file": "05-解决问题.html",
+          "title": "解决问题",
+          "path": "database/courseware/math/renjiaoban/grade-1-B/第二单元-20以内的退位减法/05-解决问题.html",
+          "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第二单元-20以内的退位减法/05-解决问题.png"
+        },
+        {
+          "file": "06-整理和复习.html",
+          "title": "整理和复习",
+          "path": "database/courseware/math/renjiaoban/grade-1-B/第二单元-20以内的退位减法/06-整理和复习.html",
+          "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第二单元-20以内的退位减法/06-整理和复习.png"
+        }
+      ]
+    },
+    {
+      "folder": "第三单元-100以内数的认识",
+      "title": "100以内数的认识",
+      "lessons": [
+        {
+          "file": "01-数数.html",
+          "title": "数数",
+          "path": "database/courseware/math/renjiaoban/grade-1-B/第三单元-100以内数的认识/01-数数.html",
+          "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第三单元-100以内数的认识/01-数数.png"
+        },
+        {
+          "file": "02-数的组成.html",
+          "title": "数的组成",
+          "path": "database/courseware/math/renjiaoban/grade-1-B/第三单元-100以内数的认识/02-数的组成.html",
+          "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第三单元-100以内数的认识/02-数的组成.png"
+        }
+      ]
+    }
+  ]
+}
