@@ -108,7 +108,18 @@
     const treeElement = document.getElementById("tree");
     const titleElement = document.getElementById("book-title");
     const leadElement = document.getElementById("book-lead");
-    const bookId = new URLSearchParams(window.location.search).get("id");
+    function readBookId() {
+      const hashValue = window.location.hash.replace(/^#/, "").trim();
+      if (hashValue) {
+        if (hashValue.startsWith("id=")) {
+          return decodeURIComponent(hashValue.slice(3));
+        }
+        return decodeURIComponent(hashValue);
+      }
+      return new URLSearchParams(window.location.search).get("id");
+    }
+
+    const bookId = readBookId();
 
     function lessonThumb(lesson) {
       if (!lesson.thumbnail) {

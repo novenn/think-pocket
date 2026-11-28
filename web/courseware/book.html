@@ -6,13 +6,23 @@
   <title>跳转中…</title>
   <script>
     (function () {
-      const query = window.location.search || "";
-      window.location.replace("./book/" + query);
+      const bookId = new URLSearchParams(window.location.search).get("id");
+      const target = bookId
+        ? "./book/#" + encodeURIComponent(bookId)
+        : "./book/";
+      window.location.replace(target);
     })();
   </script>
-  <meta http-equiv="refresh" content="0; url=./book/" />
 </head>
 <body>
-  <p><a href="./book/">进入课件目录</a></p>
+  <p><a id="fallback" href="./book/">进入课件目录</a></p>
+  <script>
+    (function () {
+      const bookId = new URLSearchParams(window.location.search).get("id");
+      if (bookId) {
+        document.getElementById("fallback").href = "./book/#" + encodeURIComponent(bookId);
+      }
+    })();
+  </script>
 </body>
 </html>
