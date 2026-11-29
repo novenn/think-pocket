@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../assets/site.css?v=2" />
+  <link rel="stylesheet" href="../../assets/site.css?v=3" />
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <style>
     .unit {
@@ -123,7 +123,7 @@
         思维口袋
       </a>
       <nav class="site-nav" aria-label="页面导航">
-        <a href="../">
+        <a href="../books/">
           <svg class="icon" aria-hidden="true"><use href="#icon-back"></use></svg>
           返回书目
         </a>
@@ -137,6 +137,20 @@
     <p id="status" class="status-line">正在加载…</p>
     <div id="tree" hidden></div>
   </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <p class="site-notice">
+        本站课件由「思维口袋」免费提供，仅限课堂教学与个人学习使用。
+        <strong>请勿转售、付费转存或二次打包售卖。</strong>
+        <a href="../../license/">查看使用声明</a>
+      </p>
+      <div class="site-footer__inner">
+        <span>思维口袋</span>
+        <span>静态教学资源</span>
+      </div>
+    </div>
+  </footer>
 
   <script>
     const statusElement = document.getElementById("status");
@@ -176,7 +190,7 @@
     function renderBook(book) {
       document.title = `${book.subjectLabel} · ${book.gradeVolumeLabel} · 思维口袋`;
       titleElement.textContent = `${book.subjectLabel} · ${book.gradeVolumeLabel}`;
-      leadElement.textContent = `${book.editionLabel} · ${book.lessonCount} 课时`;
+      leadElement.textContent = `${book.editionDescription ?? book.editionLabel} · ${book.lessonCount} 课时`;
 
       treeElement.innerHTML = book.units.map((unit) => `
         <section class="unit">

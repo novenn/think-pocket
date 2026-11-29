@@ -247,6 +247,33 @@ a:focus-visible,
   font-size: 0.875rem;
 }
 
+.site-notice {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.site-notice::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--brand) 50%, transparent);
+}
+
+.site-notice strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.site-notice a {
+  white-space: nowrap;
+}
+
 .site-footer__inner {
   display: flex;
   flex-wrap: wrap;
