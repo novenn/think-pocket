@@ -184,7 +184,7 @@ async function main() {
             title: lesson.title,
             path: lesson.path,
             thumbnail: lesson.thumbnail,
-            meta: `${book.subjectLabel} / ${book.editionLabel} / ${book.gradeVolumeLabel} / ${unit.folder}`,
+            meta: `${book.subjectLabel} / ${book.gradeVolumeLabel} / ${unit.displayName ?? unit.folder}`,
           });
         }
         if (indexPayload.featuredLessons.length >= 3) {

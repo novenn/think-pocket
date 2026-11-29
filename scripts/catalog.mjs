@@ -4,8 +4,10 @@ import {
   compareNatural,
   editionLabel,
   gradeVolumeLabel,
+  gradeVolumeSortKey,
   lessonTitle,
   subjectLabel,
+  unitDisplayName,
   unitSortKey,
   unitTitle,
 } from "./lib/labels.mjs";
@@ -16,6 +18,7 @@ import {
   INDEX_JSON_PATH,
   PROJECT_ROOT,
   bookIdFromParts,
+  bookRootPath,
   thumbnailPathForLesson,
   toPosixRelative,
 } from "./lib/paths.mjs";
@@ -47,9 +50,9 @@ async function listLessonFiles(unitDirectoryPath) {
     .sort(compareNatural);
 }
 
-async function buildBook(subjectKey, editionKey, gradeVolumeKey) {
-  const bookId = bookIdFromParts(subjectKey, editionKey, gradeVolumeKey);
-  const bookRootAbsolute = path.join(COURSEWARE_ROOT, subjectKey, editionKey, gradeVolumeKey);
+async function buildBook(editionKey, gradeVolumeKey, subjectKey) {
+  const bookId = bookIdFromParts(editionKey, gradeVolumeKey, subjectKey);
+  const bookRootAbsolute = bookRootPath(editionKey, gradeVolumeKey, subjectKey);
   const unitFolderNames = await listDirectories(bookRootAbsolute);
   unitFolderNames.sort((left, right) => unitSortKey(left) - unitSortKey(right) || compareNatural(left, right));
 
@@ -88,6 +91,7 @@ async function buildBook(subjectKey, editionKey, gradeVolumeKey) {
     units.push({
       folder: unitFolderName,
       title: unitTitle(unitFolderName),
+      displayName: unitDisplayName(unitFolderName),
       lessons,
     });
   }
@@ -117,7 +121,7 @@ function collectFeaturedLessons(books) {
           title: lesson.title,
           path: lesson.path,
           thumbnail: lesson.thumbnail,
-          meta: `${book.subjectLabel} / ${book.editionLabel} / ${book.gradeVolumeLabel} / ${unit.folder}`,
+          meta: `${book.subjectLabel} / ${book.gradeVolumeLabel} / ${unit.displayName}`,
         });
         if (featured.length >= FEATURED_LESSON_COUNT) {
           return featured;
@@ -136,14 +140,14 @@ async function main() {
   await fs.mkdir(BOOKS_DATA_ROOT, { recursive: true });
 
   const books = [];
-  const subjectKeys = await listDirectories(COURSEWARE_ROOT);
+  const editionKeys = await listDirectories(COURSEWARE_ROOT);
 
-  for (const subjectKey of subjectKeys) {
-    const editionKeys = await listDirectories(path.join(COURSEWARE_ROOT, subjectKey));
-    for (const editionKey of editionKeys) {
-      const gradeVolumeKeys = await listDirectories(path.join(COURSEWARE_ROOT, subjectKey, editionKey));
-      for (const gradeVolumeKey of gradeVolumeKeys) {
-        const book = await buildBook(subjectKey, editionKey, gradeVolumeKey);
+  for (const editionKey of editionKeys) {
+    const gradeVolumeKeys = await listDirectories(path.join(COURSEWARE_ROOT, editionKey));
+    for (const gradeVolumeKey of gradeVolumeKeys) {
+      const subjectKeys = await listDirectories(path.join(COURSEWARE_ROOT, editionKey, gradeVolumeKey));
+      for (const subjectKey of subjectKeys) {
+        const book = await buildBook(editionKey, gradeVolumeKey, subjectKey);
         if (book.lessonCount === 0) {
           continue;
         }
@@ -153,9 +157,9 @@ async function main() {
   }
 
   books.sort((left, right) =>
-    compareNatural(left.subject, right.subject) ||
     compareNatural(left.edition, right.edition) ||
-    compareNatural(left.gradeVolume, right.gradeVolume)
+    gradeVolumeSortKey(left.gradeVolume) - gradeVolumeSortKey(right.gradeVolume) ||
+    compareNatural(left.subject, right.subject)
   );
 
   for (const book of books) {

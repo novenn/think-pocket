@@ -1,52 +1,52 @@
 {
-  "generatedAt": "2026-11-29T07:25:04.349Z",
+  "generatedAt": "2026-11-29T15:06:29.543Z",
   "featuredLessons": [
     {
-      "bookId": "english-renjiaoban-grade-5-B",
-      "title": "Part-A",
-      "path": "database/courseware/english/renjiaoban/grade-5-B/第一单元-Different-friends/01-Part-A.html",
-      "thumbnail": "database/thumbnails/english-renjiaoban-grade-5-B/第一单元-Different-friends/01-Part-A.png",
-      "meta": "english / 人教版 / 五年级下 / 第一单元-Different-friends"
+      "bookId": "人教版-一年级下册-数学",
+      "title": "认识平面图形",
+      "path": "database/courseware/人教版/一年级下册/数学/第一单元-认识平面图形/01-认识平面图形.html",
+      "thumbnail": "database/thumbnails/人教版-一年级下册-数学/第一单元-认识平面图形/01-认识平面图形.png",
+      "meta": "数学 / 一年级下册 / 第一单元 · 认识平面图形"
     },
     {
-      "bookId": "english-renjiaoban-grade-5-B",
-      "title": "Part-B",
-      "path": "database/courseware/english/renjiaoban/grade-5-B/第一单元-Different-friends/02-Part-B.html",
-      "thumbnail": "database/thumbnails/english-renjiaoban-grade-5-B/第一单元-Different-friends/02-Part-B.png",
-      "meta": "english / 人教版 / 五年级下 / 第一单元-Different-friends"
+      "bookId": "人教版-一年级下册-数学",
+      "title": "平面图形的拼组",
+      "path": "database/courseware/人教版/一年级下册/数学/第一单元-认识平面图形/02-平面图形的拼组.html",
+      "thumbnail": "database/thumbnails/人教版-一年级下册-数学/第一单元-认识平面图形/02-平面图形的拼组.png",
+      "meta": "数学 / 一年级下册 / 第一单元 · 认识平面图形"
     },
     {
-      "bookId": "english-renjiaoban-grade-5-B",
-      "title": "Part-C",
-      "path": "database/courseware/english/renjiaoban/grade-5-B/第一单元-Different-friends/03-Part-C.html",
-      "thumbnail": "database/thumbnails/english-renjiaoban-grade-5-B/第一单元-Different-friends/03-Part-C.png",
-      "meta": "english / 人教版 / 五年级下 / 第一单元-Different-friends"
+      "bookId": "人教版-一年级下册-数学",
+      "title": "七巧板",
+      "path": "database/courseware/人教版/一年级下册/数学/第一单元-认识平面图形/03-七巧板.html",
+      "thumbnail": "database/thumbnails/人教版-一年级下册-数学/第一单元-认识平面图形/03-七巧板.png",
+      "meta": "数学 / 一年级下册 / 第一单元 · 认识平面图形"
     }
   ],
   "books": [
     {
-      "id": "english-renjiaoban-grade-5-B",
-      "subject": "english",
-      "subjectLabel": "english",
-      "edition": "renjiaoban",
+      "id": "人教版-一年级下册-数学",
+      "subject": "数学",
+      "subjectLabel": "数学",
+      "edition": "人教版",
       "editionLabel": "人教版",
-      "gradeVolume": "grade-5-B",
-      "gradeVolumeLabel": "五年级下",
-      "lessonCount": 6,
-      "coverThumbnail": "database/thumbnails/english-renjiaoban-grade-5-B/第一单元-Different-friends/01-Part-A.png",
-      "dataFile": "data/books/english-renjiaoban-grade-5-B.json"
+      "gradeVolume": "一年级下册",
+      "gradeVolumeLabel": "一年级下册",
+      "lessonCount": 12,
+      "coverThumbnail": "database/thumbnails/人教版-一年级下册-数学/第一单元-认识平面图形/01-认识平面图形.png",
+      "dataFile": "data/books/人教版-一年级下册-数学.json"
     },
     {
-      "id": "math-renjiaoban-grade-1-B",
-      "subject": "math",
-      "subjectLabel": "数学",
-      "edition": "renjiaoban",
+      "id": "人教版-五年级上册-英语",
+      "subject": "英语",
+      "subjectLabel": "英语",
+      "edition": "人教版",
       "editionLabel": "人教版",
-      "gradeVolume": "grade-1-B",
-      "gradeVolumeLabel": "一年级下",
-      "lessonCount": 12,
-      "coverThumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第一单元-认识平面图形/01-认识平面图形.png",
-      "dataFile": "data/books/math-renjiaoban-grade-1-B.json"
+      "gradeVolume": "五年级上册",
+      "gradeVolumeLabel": "五年级上册",
+      "lessonCount": 6,
+      "coverThumbnail": "database/thumbnails/人教版-五年级上册-英语/第一单元-Different-friends/01-Part-A.png",
+      "dataFile": "data/books/人教版-五年级上册-英语.json"
     }
   ]
 }

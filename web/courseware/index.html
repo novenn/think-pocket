@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css" />
+  <link rel="stylesheet" href="../assets/site.css?v=2" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <style>
     .book-grid {
@@ -69,6 +69,26 @@
       align-items: center;
       gap: 6px;
     }
+
+    .book-group {
+      margin: 0 0 28px;
+    }
+
+    .book-group__head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .book-group__count {
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
   </style>
 </head>
 <body>
@@ -108,7 +128,7 @@
       </div>
     </div>
     <p id="status" class="status-line">正在加载书目…</p>
-    <ul id="book-list" class="book-grid" hidden></ul>
+    <div id="book-list" hidden></div>
   </main>
 
   <script>
@@ -123,20 +143,47 @@
       return `<div class="book-card__cover"><img src="../${book.coverThumbnail}" alt="" loading="lazy" /></div>`;
     }
 
-    function renderBooks(books) {
-      bookListElement.innerHTML = books.map((book) => `
+    function groupBooksByGrade(books) {
+      const groups = [];
+      for (const book of books) {
+        const key = `${book.editionLabel} · ${book.gradeVolumeLabel}`;
+        const currentGroup = groups.find((group) => group.key === key);
+        if (currentGroup) {
+          currentGroup.books.push(book);
+        } else {
+          groups.push({ key, books: [book] });
+        }
+      }
+      return groups;
+    }
+
+    function bookCardHtml(book) {
+      return `
         <li>
           <a class="book-card" href="./book/#${encodeURIComponent(book.id)}">
             ${coverHtml(book)}
             <div class="book-card__body">
-              <div class="book-card__title">${book.subjectLabel} · ${book.gradeVolumeLabel}</div>
+              <div class="book-card__title">${book.subjectLabel}</div>
               <div class="book-card__meta">
                 <svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg>
-                ${book.editionLabel} · ${book.lessonCount} 课时
+                ${book.lessonCount} 课时
               </div>
             </div>
           </a>
         </li>
+      `;
+    }
+
+    function renderBooks(books) {
+      const groups = groupBooksByGrade(books);
+      bookListElement.innerHTML = groups.map((group) => `
+        <section class="book-group">
+          <h2 class="book-group__head">
+            ${group.key}
+            ${group.books.length > 1 ? `<span class="book-group__count">${group.books.length} 个学科</span>` : ""}
+          </h2>
+          <ul class="book-grid">${group.books.map(bookCardHtml).join("")}</ul>
+        </section>
       `).join("");
       bookListElement.hidden = false;
       statusElement.textContent = `共 ${books.length} 本书`;

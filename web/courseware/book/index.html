@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../assets/site.css" />
+  <link rel="stylesheet" href="../../assets/site.css?v=2" />
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <style>
     .unit {
@@ -157,6 +157,15 @@
 
     const bookId = readBookId();
 
+    function formatUnitName(unit) {
+      if (unit.displayName) return unit.displayName;
+      const separatorIndex = unit.folder.indexOf("-");
+      if (separatorIndex === -1) return unit.folder;
+      const unitPart = unit.folder.slice(0, separatorIndex);
+      const titlePart = unit.folder.slice(separatorIndex + 1).replace(/-/g, " ");
+      return `${unitPart} · ${titlePart}`;
+    }
+
     function lessonThumb(lesson) {
       if (!lesson.thumbnail) {
         return '<div class="lesson-thumb" aria-hidden="true"></div>';
@@ -173,7 +182,7 @@
         <section class="unit">
           <h2 class="unit__title">
             <svg class="icon" aria-hidden="true"><use href="#icon-folder"></use></svg>
-            ${unit.folder}
+            ${formatUnitName(unit)}
           </h2>
           <ul class="lesson-list">
             ${unit.lessons.map((lesson) => `

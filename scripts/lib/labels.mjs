@@ -1,5 +1,7 @@
 const SUBJECT_LABELS = {
   math: "数学",
+  english: "英语",
+  chinese: "语文",
 };
 
 const EDITION_LABELS = {
@@ -15,7 +17,7 @@ const GRADE_NUMBER_LABELS = {
   6: "六",
 };
 
-const CHINESE_UNIT_NUMBERS = {
+const CHINESE_NUMBERS = {
   零: 0,
   一: 1,
   二: 2,
@@ -39,14 +41,26 @@ export function editionLabel(editionKey) {
 }
 
 export function gradeVolumeLabel(gradeVolumeKey) {
-  const match = /^grade-(\d+)-([ABab])$/.exec(gradeVolumeKey);
-  if (!match) {
-    return gradeVolumeKey;
+  const englishStyle = /^grade-(\d+)-([ABab])$/.exec(gradeVolumeKey);
+  if (englishStyle) {
+    const gradeText = GRADE_NUMBER_LABELS[Number(englishStyle[1])] ?? englishStyle[1];
+    const volumeText = englishStyle[2].toUpperCase() === "A" ? "上" : "下";
+    return `${gradeText}年级${volumeText}`;
   }
-  const gradeNumber = Number(match[1]);
-  const gradeText = GRADE_NUMBER_LABELS[gradeNumber] ?? String(gradeNumber);
-  const volumeText = match[2].toUpperCase() === "A" ? "上" : "下";
-  return `${gradeText}年级${volumeText}`;
+  return gradeVolumeKey;
+}
+
+/** 年级册排序：一上 → 一下 → 二上 … */
+export function gradeVolumeSortKey(gradeVolumeKey) {
+  const englishStyle = /^grade-(\d+)-([ABab])$/i.exec(gradeVolumeKey);
+  if (englishStyle) {
+    return Number(englishStyle[1]) * 10 + (englishStyle[2].toUpperCase() === "A" ? 0 : 1);
+  }
+  const chineseStyle = /^([一二三四五六])年级(上|下)册?$/.exec(gradeVolumeKey);
+  if (chineseStyle) {
+    return CHINESE_NUMBERS[chineseStyle[1]] * 10 + (chineseStyle[2] === "上" ? 0 : 1);
+  }
+  return Number.MAX_SAFE_INTEGER;
 }
 
 export function unitSortKey(unitFolderName) {
@@ -58,7 +72,7 @@ export function unitSortKey(unitFolderName) {
   if (/^\d+$/.test(rawNumber)) {
     return Number(rawNumber);
   }
-  return CHINESE_UNIT_NUMBERS[rawNumber] ?? Number.MAX_SAFE_INTEGER;
+  return CHINESE_NUMBERS[rawNumber] ?? Number.MAX_SAFE_INTEGER;
 }
 
 export function unitTitle(unitFolderName) {
@@ -67,6 +81,17 @@ export function unitTitle(unitFolderName) {
     return unitFolderName;
   }
   return unitFolderName.slice(separatorIndex + 1);
+}
+
+/** 「第一单元-Different-friends」→「第一单元 · Different friends」 */
+export function unitDisplayName(unitFolderName) {
+  const separatorIndex = unitFolderName.indexOf("-");
+  if (separatorIndex === -1) {
+    return unitFolderName;
+  }
+  const unitPart = unitFolderName.slice(0, separatorIndex);
+  const titlePart = unitFolderName.slice(separatorIndex + 1).replace(/-/g, " ");
+  return `${unitPart} · ${titlePart}`;
 }
 
 export function lessonTitle(lessonFileName) {

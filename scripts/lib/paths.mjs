@@ -15,8 +15,15 @@ export function toPosixRelative(absolutePath) {
   return path.relative(WEB_ROOT, absolutePath).split(path.sep).join("/");
 }
 
-export function bookIdFromParts(subjectKey, editionKey, gradeVolumeKey) {
-  return `${subjectKey}-${editionKey}-${gradeVolumeKey}`;
+/**
+ * 书目目录结构：courseware/{版本}/{年级册}/{学科}/{单元}/{课时}.html
+ */
+export function bookRootPath(editionKey, gradeVolumeKey, subjectKey) {
+  return path.join(COURSEWARE_ROOT, editionKey, gradeVolumeKey, subjectKey);
+}
+
+export function bookIdFromParts(editionKey, gradeVolumeKey, subjectKey) {
+  return `${editionKey}-${gradeVolumeKey}-${subjectKey}`;
 }
 
 export function thumbnailPathForLesson(bookId, unitFolderName, lessonFileName) {
