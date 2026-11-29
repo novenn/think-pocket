@@ -1,29 +1,41 @@
 {
-  "generatedAt": "2026-11-28T14:41:30.105Z",
+  "generatedAt": "2026-11-29T07:25:04.349Z",
   "featuredLessons": [
     {
-      "bookId": "math-renjiaoban-grade-1-B",
-      "title": "认识平面图形",
-      "path": "database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/01-认识平面图形.html",
-      "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第一单元-认识平面图形/01-认识平面图形.png",
-      "meta": "数学 / 人教版 / 一年级下 / 第一单元-认识平面图形"
+      "bookId": "english-renjiaoban-grade-5-B",
+      "title": "Part-A",
+      "path": "database/courseware/english/renjiaoban/grade-5-B/第一单元-Different-friends/01-Part-A.html",
+      "thumbnail": "database/thumbnails/english-renjiaoban-grade-5-B/第一单元-Different-friends/01-Part-A.png",
+      "meta": "english / 人教版 / 五年级下 / 第一单元-Different-friends"
     },
     {
-      "bookId": "math-renjiaoban-grade-1-B",
-      "title": "平面图形的拼组",
-      "path": "database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/02-平面图形的拼组.html",
-      "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第一单元-认识平面图形/02-平面图形的拼组.png",
-      "meta": "数学 / 人教版 / 一年级下 / 第一单元-认识平面图形"
+      "bookId": "english-renjiaoban-grade-5-B",
+      "title": "Part-B",
+      "path": "database/courseware/english/renjiaoban/grade-5-B/第一单元-Different-friends/02-Part-B.html",
+      "thumbnail": "database/thumbnails/english-renjiaoban-grade-5-B/第一单元-Different-friends/02-Part-B.png",
+      "meta": "english / 人教版 / 五年级下 / 第一单元-Different-friends"
     },
     {
-      "bookId": "math-renjiaoban-grade-1-B",
-      "title": "七巧板",
-      "path": "database/courseware/math/renjiaoban/grade-1-B/第一单元-认识平面图形/03-七巧板.html",
-      "thumbnail": "database/thumbnails/math-renjiaoban-grade-1-B/第一单元-认识平面图形/03-七巧板.png",
-      "meta": "数学 / 人教版 / 一年级下 / 第一单元-认识平面图形"
+      "bookId": "english-renjiaoban-grade-5-B",
+      "title": "Part-C",
+      "path": "database/courseware/english/renjiaoban/grade-5-B/第一单元-Different-friends/03-Part-C.html",
+      "thumbnail": "database/thumbnails/english-renjiaoban-grade-5-B/第一单元-Different-friends/03-Part-C.png",
+      "meta": "english / 人教版 / 五年级下 / 第一单元-Different-friends"
     }
   ],
   "books": [
+    {
+      "id": "english-renjiaoban-grade-5-B",
+      "subject": "english",
+      "subjectLabel": "english",
+      "edition": "renjiaoban",
+      "editionLabel": "人教版",
+      "gradeVolume": "grade-5-B",
+      "gradeVolumeLabel": "五年级下",
+      "lessonCount": 6,
+      "coverThumbnail": "database/thumbnails/english-renjiaoban-grade-5-B/第一单元-Different-friends/01-Part-A.png",
+      "dataFile": "data/books/english-renjiaoban-grade-5-B.json"
+    },
     {
       "id": "math-renjiaoban-grade-1-B",
       "subject": "math",
