@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T15:06:29.543Z",
+  "generatedAt": "2026-11-29T15:39:36.094Z",
   "featuredLessons": [
     {
       "bookId": "人教版-一年级下册-数学",
@@ -30,6 +30,7 @@
       "subjectLabel": "数学",
       "edition": "人教版",
       "editionLabel": "人教版",
+      "editionDescription": "人教版同步课件",
       "gradeVolume": "一年级下册",
       "gradeVolumeLabel": "一年级下册",
       "lessonCount": 12,
@@ -42,6 +43,7 @@
       "subjectLabel": "英语",
       "edition": "人教版",
       "editionLabel": "人教版",
+      "editionDescription": "人教版同步课件",
       "gradeVolume": "五年级上册",
       "gradeVolumeLabel": "五年级上册",
       "lessonCount": 6,

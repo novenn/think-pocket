@@ -8,6 +8,11 @@ const EDITION_LABELS = {
   renjiaoban: "人教版",
 };
 
+/** 展示用描述：避免直接以「人教版」作为文案，明确是本品牌同步课件 */
+const EDITION_DESCRIPTIONS = {
+  renjiaoban: "人教版同步课件",
+};
+
 const GRADE_NUMBER_LABELS = {
   1: "一",
   2: "二",
@@ -38,6 +43,10 @@ export function subjectLabel(subjectKey) {
 
 export function editionLabel(editionKey) {
   return EDITION_LABELS[editionKey] ?? editionKey;
+}
+
+export function editionDescription(editionKey) {
+  return EDITION_DESCRIPTIONS[editionKey] ?? `${editionLabel(editionKey)}同步课件`;
 }
 
 export function gradeVolumeLabel(gradeVolumeKey) {

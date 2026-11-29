@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {
   compareNatural,
+  editionDescription,
   editionLabel,
   gradeVolumeLabel,
   gradeVolumeSortKey,
@@ -22,6 +23,7 @@ import {
   thumbnailPathForLesson,
   toPosixRelative,
 } from "./lib/paths.mjs";
+import { writeLessonsJson } from "./lib/lessons.mjs";
 
 const FEATURED_LESSON_COUNT = 3;
 
@@ -102,6 +104,7 @@ async function buildBook(editionKey, gradeVolumeKey, subjectKey) {
     subjectLabel: subjectLabel(subjectKey),
     edition: editionKey,
     editionLabel: editionLabel(editionKey),
+    editionDescription: editionDescription(editionKey),
     gradeVolume: gradeVolumeKey,
     gradeVolumeLabel: gradeVolumeLabel(gradeVolumeKey),
     rootPath: toPosixRelative(bookRootAbsolute),
@@ -176,6 +179,7 @@ async function main() {
       subjectLabel: book.subjectLabel,
       edition: book.edition,
       editionLabel: book.editionLabel,
+      editionDescription: book.editionDescription,
       gradeVolume: book.gradeVolume,
       gradeVolumeLabel: book.gradeVolumeLabel,
       lessonCount: book.lessonCount,
@@ -187,7 +191,10 @@ async function main() {
   await fs.mkdir(DATA_ROOT, { recursive: true });
   await fs.writeFile(INDEX_JSON_PATH, `${JSON.stringify(indexPayload, null, 2)}\n`, "utf8");
 
+  const lessonsCount = await writeLessonsJson(books);
+
   console.log(`Wrote ${books.length} book(s) → ${path.relative(PROJECT_ROOT, INDEX_JSON_PATH)}`);
+  console.log(`Wrote ${lessonsCount} lesson(s) → data/lessons.json`);
   for (const book of books) {
     console.log(`  - ${book.id} (${book.lessonCount} lessons)`);
   }

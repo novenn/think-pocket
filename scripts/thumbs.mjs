@@ -10,6 +10,7 @@ import {
   thumbnailPathForLesson,
   toPosixRelative,
 } from "./lib/paths.mjs";
+import { writeLessonsJson } from "./lib/lessons.mjs";
 
 const VIEWPORT_WIDTH = 1920;
 const VIEWPORT_HEIGHT = 1080;
@@ -117,9 +118,11 @@ async function main() {
   let failedCount = 0;
 
   try {
+    const refreshedBooks = [];
     for (const bookSummary of indexPayload.books) {
       const bookJsonPath = path.join(WEB_ROOT, bookSummary.dataFile);
       const book = await readJson(bookJsonPath);
+      refreshedBooks.push(book);
 
       for (const unit of book.units) {
         for (const lesson of unit.lessons) {
@@ -197,6 +200,7 @@ async function main() {
     }
 
     await fs.writeFile(INDEX_JSON_PATH, `${JSON.stringify(indexPayload, null, 2)}\n`, "utf8");
+    await writeLessonsJson(refreshedBooks);
   } finally {
     await browser.close();
     await new Promise((resolve, reject) => {

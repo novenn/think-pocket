@@ -10,6 +10,7 @@ export const DATA_ROOT = path.join(WEB_ROOT, "data");
 export const BOOKS_DATA_ROOT = path.join(DATA_ROOT, "books");
 export const THUMBNAILS_ROOT = path.join(WEB_ROOT, "database", "thumbnails");
 export const INDEX_JSON_PATH = path.join(DATA_ROOT, "courseware-index.json");
+export const LESSONS_JSON_PATH = path.join(DATA_ROOT, "lessons.json");
 
 export function toPosixRelative(absolutePath) {
   return path.relative(WEB_ROOT, absolutePath).split(path.sep).join("/");
