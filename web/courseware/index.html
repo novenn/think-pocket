@@ -7,91 +7,110 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <style>
-    :root {
-      --brand-blue: #3b7ddd;
-      --brand-blue-soft: #5b8def;
-      --ink: #2c3a4a;
-      --ink-muted: #5a6b7d;
-      --paper: #eef3f9;
-      --line: #c8d5e6;
-      --surface: #f8fafc;
-      --font-brand: "ZCOOL XiaoWei", "Noto Sans SC", sans-serif;
-      --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-      --max-width: 920px;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: var(--font-body);
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.6;
-    }
-    a { color: var(--brand-blue); text-decoration: none; }
-    a:hover { color: var(--brand-blue-soft); }
-    a:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
-    .wrap { width: min(100% - 40px, var(--max-width)); margin: 0 auto; padding: 40px 0 64px; }
-    .brand {
-      font-family: var(--font-brand);
-      font-size: 1.125rem;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-    }
-    .brand:hover { color: var(--brand-blue); }
-    h1 { margin: 28px 0 8px; font-size: 1.75rem; }
-    .lead { margin: 0 0 28px; color: var(--ink-muted); }
-    .status { color: var(--ink-muted); }
     .book-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
       list-style: none;
       margin: 0;
-      padding: 0;
+      padding: 0 0 48px;
     }
+
     .book-card {
       display: flex;
       flex-direction: column;
       height: 100%;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 4px;
+      border-radius: var(--radius);
       overflow: hidden;
       color: inherit;
-      transition: border-color 160ms ease, transform 160ms ease;
+      text-decoration: none;
+      transition: border-color 140ms ease;
     }
+
     .book-card:hover {
-      border-color: var(--brand-blue-soft);
+      border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
       color: inherit;
-      transform: translateY(-2px);
     }
+
     .book-card__cover {
       aspect-ratio: 16 / 9;
-      background: color-mix(in srgb, var(--brand-blue) 10%, var(--paper));
+      background: var(--paper);
       border-bottom: 1px solid var(--line);
       overflow: hidden;
     }
+
     .book-card__cover img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    .book-card__body { padding: 14px 16px 16px; display: grid; gap: 6px; }
-    .book-card__title { font-weight: 700; font-size: 1.05rem; }
-    .book-card__meta { color: var(--ink-muted); font-size: 0.875rem; }
+
+    .book-card__body {
+      padding: 16px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .book-card__title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .book-card__meta {
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <a class="brand" href="../">思维口袋</a>
-    <h1>课件书目</h1>
-    <p class="lead">按科目、年级、册别进入整本书目录。</p>
-    <p id="status" class="status">正在加载书目…</p>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="icon-book" viewBox="0 0 24 24" fill="none">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24" fill="none">
+      <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="site-logo" href="../">
+        <img class="site-logo__mark" src="../assets/logo.png" alt="" width="32" height="32" />
+        思维口袋
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="../">
+          <svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg>
+          首页
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell page-top">
+    <div class="section__head" style="margin-bottom: 10px;">
+      <div class="section__icon" aria-hidden="true">
+        <svg><use href="#icon-book"></use></svg>
+      </div>
+      <div>
+        <h1 class="page-top__title" style="margin:0;">课件书目</h1>
+        <p class="page-top__lead">按科目、年级、册别进入整本书目录。</p>
+      </div>
+    </div>
+    <p id="status" class="status-line">正在加载书目…</p>
     <ul id="book-list" class="book-grid" hidden></ul>
   </main>
+
   <script>
     const INDEX_URL = "../data/courseware-index.json";
     const statusElement = document.getElementById("status");
@@ -111,7 +130,10 @@
             ${coverHtml(book)}
             <div class="book-card__body">
               <div class="book-card__title">${book.subjectLabel} · ${book.gradeVolumeLabel}</div>
-              <div class="book-card__meta">${book.editionLabel} · ${book.lessonCount} 课时</div>
+              <div class="book-card__meta">
+                <svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+                ${book.editionLabel} · ${book.lessonCount} 课时
+              </div>
             </div>
           </a>
         </li>
@@ -122,9 +144,7 @@
 
     fetch(INDEX_URL)
       .then((response) => {
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
       })
       .then((payload) => {

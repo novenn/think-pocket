@@ -8,273 +8,82 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site.css" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <style>
-    :root {
-      --brand-blue: #3b7ddd;
-      --brand-blue-soft: #5b8def;
-      --ink: #2c3a4a;
-      --ink-muted: #5a6b7d;
-      --paper: #eef3f9;
-      --paper-deep: #e3ebf5;
-      --surface: #f8fafc;
-      --line: #c8d5e6;
-      --focus-ring: #3b7ddd;
-      --max-width: 880px;
-      --featured-thumb-width: 220px;
-      --nav-height: 56px;
-      --font-brand: "ZCOOL XiaoWei", "Noto Sans SC", sans-serif;
-      --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --reveal-ms: 520ms;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--ink);
-      background-color: var(--paper);
-      background-image:
-        linear-gradient(180deg, rgba(238, 243, 249, 0.92) 0%, rgba(227, 235, 245, 0.96) 100%),
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: auto, 28px 28px, 28px 28px;
-      background-position: 0 0, -1px -1px, -1px -1px;
-    }
-
-    a {
-      color: var(--brand-blue);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.18em;
-    }
-
-    a:hover {
-      color: var(--brand-blue-soft);
-    }
-
-    a:focus-visible,
-    .button:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 3px;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      height: var(--nav-height);
-      display: flex;
-      align-items: center;
-      backdrop-filter: blur(10px);
-      background: color-mix(in srgb, var(--paper) 82%, transparent);
-      border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-    }
-
-    .site-header__inner,
-    .section__inner,
-    .site-footer__inner {
-      width: min(100% - 40px, var(--max-width));
-      margin-inline: auto;
-    }
-
-    .site-header__inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .site-logo {
-      font-family: var(--font-brand);
-      font-size: 1.25rem;
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: 0.04em;
-    }
-
-    .site-logo:hover {
-      color: var(--brand-blue);
-    }
-
-    .site-nav {
-      display: flex;
-      gap: 20px;
-    }
-
-    .site-nav a {
-      color: var(--ink-muted);
-      text-decoration: none;
-      font-size: 0.9375rem;
-      font-weight: 500;
-    }
-
-    .site-nav a:hover {
-      color: var(--brand-blue);
-    }
-
     .hero {
-      padding: clamp(48px, 12vh, 96px) 0 clamp(40px, 8vh, 72px);
+      position: relative;
+      padding: clamp(56px, 11vh, 100px) 0 clamp(48px, 8vh, 80px);
+      overflow: hidden;
+    }
+
+    .hero__glow {
+      position: absolute;
+      inset: auto -10% -40% auto;
+      width: min(520px, 70vw);
+      height: min(520px, 70vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--brand) 16%, transparent) 0%, transparent 68%);
+      pointer-events: none;
     }
 
     .hero__brand {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       font-family: var(--font-brand);
-      font-size: clamp(3rem, 10vw, 4.75rem);
+      font-size: clamp(3.1rem, 8vw, 4.8rem);
       font-weight: 400;
-      line-height: 1.08;
+      line-height: 1.05;
       letter-spacing: 0.06em;
       color: var(--ink);
-      animation: brand-in var(--reveal-ms) var(--ease-out) both;
     }
 
     .hero__lead {
-      margin: 0 0 32px;
-      max-width: 28em;
-      font-size: 1.0625rem;
+      margin: 0 0 28px;
+      max-width: 32em;
+      font-size: 1.08rem;
       color: var(--ink-muted);
-      animation: brand-in var(--reveal-ms) var(--ease-out) 80ms both;
     }
 
     .hero__actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      animation: brand-in var(--reveal-ms) var(--ease-out) 140ms both;
-    }
-
-    @keyframes brand-in {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 0 20px;
-      border-radius: 4px;
-      border: 1px solid transparent;
-      font: inherit;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
-    }
-
-    .button--primary {
-      background: var(--brand-blue);
-      color: #fff;
-    }
-
-    .button--primary:hover {
-      background: var(--brand-blue-soft);
-      color: #fff;
-    }
-
-    .button--secondary {
-      background: transparent;
-      color: var(--ink);
-      border-color: var(--line);
-    }
-
-    .button--secondary:hover {
-      border-color: var(--brand-blue-soft);
-      color: var(--brand-blue);
-    }
-
-    .section {
-      padding: 48px 0;
-    }
-
-    .section--featured {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
-    }
-
-    .section__title {
-      margin: 0 0 8px;
-      font-size: 1.375rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .section__desc {
-      margin: 0 0 28px;
-      color: var(--ink-muted);
-      font-size: 0.975rem;
-      max-width: 36em;
     }
 
     .course-list {
       list-style: none;
       margin: 0;
       padding: 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .course-list__item + .course-list__item {
-      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 12px;
     }
 
     .course-list__link {
       display: grid;
-      grid-template-columns: var(--featured-thumb-width) minmax(0, 1fr);
-      gap: 18px;
+      grid-template-columns: var(--featured-thumb-width) minmax(0, 1fr) auto;
+      gap: 20px;
       align-items: center;
-      padding: 18px 12px 18px 16px;
+      padding: 14px;
       text-decoration: none;
       color: inherit;
-      border-left: 3px solid transparent;
-      transition: border-color 160ms ease, background-color 160ms ease, padding-left 160ms ease;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      transition: border-color 140ms ease, background-color 140ms ease;
     }
 
     .course-list__link:hover {
-      border-left-color: var(--brand-blue);
-      background: color-mix(in srgb, var(--brand-blue) 6%, transparent);
-      padding-left: 20px;
+      border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+      background: #fff;
       color: inherit;
     }
 
     .course-list__thumb {
       width: var(--featured-thumb-width);
       aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 2px;
-      background: color-mix(in srgb, var(--brand-blue) 8%, var(--surface));
       overflow: hidden;
     }
 
@@ -292,87 +101,70 @@
     }
 
     .course-list__title {
-      font-size: 1.0625rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      color: var(--ink);
     }
 
     .course-list__meta {
-      font-size: 0.875rem;
+      font-size: 0.9rem;
       color: var(--ink-muted);
+    }
+
+    .course-list__chevron {
+      color: var(--ink-muted);
+      margin-right: 6px;
+    }
+
+    .course-list__link:hover .course-list__chevron {
+      color: var(--brand);
     }
 
     .course-list__link--static {
       grid-template-columns: 1fr;
-      border-left-color: transparent;
       cursor: default;
     }
 
     .course-list__link--static:hover {
-      border-left-color: transparent;
-      background: transparent;
-      padding-left: 16px;
-    }
-
-    @media (max-width: 560px) {
-      .course-list__link {
-        grid-template-columns: 148px minmax(0, 1fr);
-        gap: 12px;
-      }
-
-      .course-list__thumb {
-        width: 148px;
-      }
+      border-color: var(--line);
     }
 
     .section__more {
-      margin: 24px 0 0;
-    }
-
-    .section__more a {
-      font-weight: 500;
-      text-decoration: none;
-    }
-
-    .section__more a:hover {
-      text-decoration: underline;
+      margin: 22px 0 0;
     }
 
     .lab-panel {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
-      max-width: 36em;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
     }
 
     .lab-panel p {
       margin: 0;
       color: var(--ink-muted);
+      max-width: 40em;
     }
 
-    .site-footer {
-      padding: 32px 0 48px;
-      color: var(--ink-muted);
-      font-size: 0.875rem;
-    }
+    @media (max-width: 720px) {
+      .course-list__link {
+        grid-template-columns: 150px minmax(0, 1fr);
+      }
 
-    .site-footer__inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px 24px;
-      border-top: 1px solid var(--line);
-      padding-top: 24px;
+      .course-list__thumb {
+        width: 150px;
+      }
+
+      .course-list__chevron {
+        display: none;
+      }
     }
 
     @media (max-width: 480px) {
-      .site-header__inner,
-      .section__inner,
-      .site-footer__inner {
-        width: min(100% - 28px, var(--max-width));
-      }
-
       .hero__actions {
         width: 100%;
       }
@@ -380,55 +172,109 @@
       .hero__actions .button {
         flex: 1 1 auto;
       }
+
+      .course-list__link {
+        grid-template-columns: 1fr;
+      }
+
+      .course-list__thumb {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="icon-slides" viewBox="0 0 24 24" fill="none">
+      <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-lab" viewBox="0 0 24 24" fill="none">
+      <path d="M9 3h6M10 3v6.2L5.4 17a3 3 0 0 0 2.5 4.6h8.2a3 3 0 0 0 2.5-4.6L13.9 9.2V3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none">
+      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
   <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-logo" href="./">思维口袋</a>
+    <div class="shell site-header__inner">
+      <a class="site-logo" href="./">
+        <img class="site-logo__mark" src="./assets/logo.png" alt="" width="32" height="32" />
+        思维口袋
+      </a>
       <nav class="site-nav" aria-label="页面导航">
-        <a href="#featured">课件</a>
-        <a href="#lab">器材</a>
+        <a href="#featured">
+          <svg class="icon" aria-hidden="true"><use href="#icon-slides"></use></svg>
+          课件
+        </a>
+        <a href="#lab">
+          <svg class="icon" aria-hidden="true"><use href="#icon-lab"></use></svg>
+          器材
+        </a>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="hero-brand">
-      <div class="section__inner">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="shell">
         <h1 id="hero-brand" class="hero__brand">思维口袋</h1>
         <p class="hero__lead">面向课堂的交互课件与实验器材静态资源库</p>
         <div class="hero__actions">
-          <a class="button button--primary" href="#featured">浏览课件</a>
+          <a class="button button--primary" href="#featured">
+            浏览课件
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+          </a>
           <a class="button button--secondary" href="./lab/">实验器材</a>
         </div>
       </div>
     </section>
 
-    <section id="featured" class="section section--featured" aria-labelledby="featured-title">
-      <div class="section__inner">
-        <h2 id="featured-title" class="section__title">精选课件</h2>
-        <p class="section__desc">由目录脚本从现有课件自动挑选，可直接打开上课。</p>
+    <section id="featured" class="section section--band" aria-labelledby="featured-title">
+      <div class="shell">
+        <div class="section__head">
+          <div class="section__icon" aria-hidden="true">
+            <svg><use href="#icon-slides"></use></svg>
+          </div>
+          <div>
+            <h2 id="featured-title" class="section__title">精选课件</h2>
+            <p class="section__desc">从现有资源中自动挑选，可直接打开上课。</p>
+          </div>
+        </div>
         <ul id="featured-list" class="course-list" aria-live="polite">
-          <li class="course-list__item">
+          <li>
             <span class="course-list__link course-list__link--static">
-              <span class="course-list__title">正在加载精选…</span>
-              <span class="course-list__meta">读取 data/courseware-index.json</span>
+              <span class="course-list__copy">
+                <span class="course-list__title">正在加载精选…</span>
+                <span class="course-list__meta">读取 data/courseware-index.json</span>
+              </span>
             </span>
           </li>
         </ul>
         <p class="section__more">
-          <a href="./courseware/">查看全部课件</a>
+          <a class="button button--ghost" href="./courseware/">
+            查看全部课件
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+          </a>
         </p>
       </div>
     </section>
 
     <section id="lab" class="section" aria-labelledby="lab-title">
-      <div class="section__inner">
-        <h2 id="lab-title" class="section__title">实验器材</h2>
+      <div class="shell">
+        <div class="section__head">
+          <div class="section__icon" aria-hidden="true">
+            <svg><use href="#icon-lab"></use></svg>
+          </div>
+          <div>
+            <h2 id="lab-title" class="section__title">实验器材</h2>
+            <p class="section__desc">课堂演示与探究用的器材组件说明，按需取用。</p>
+          </div>
+        </div>
         <div class="lab-panel">
-          <p>课堂演示与探究用的器材组件说明，按需取用。</p>
+          <p>器材区内容持续补充中，可先从入口进入查看。</p>
           <a class="button button--secondary" href="./lab/">进入器材区</a>
         </div>
       </div>
@@ -436,30 +282,36 @@
   </main>
 
   <footer class="site-footer">
-    <div class="site-footer__inner">
+    <div class="shell site-footer__inner">
       <span>思维口袋</span>
       <span>静态教学资源</span>
     </div>
   </footer>
+
   <script>
     (function loadFeaturedLessons() {
       const listElement = document.getElementById("featured-list");
-      if (!listElement) {
-        return;
+      if (!listElement) return;
+
+      function staticItem(title, meta) {
+        return (
+          '<li><span class="course-list__link course-list__link--static">' +
+          '<span class="course-list__copy">' +
+          '<span class="course-list__title">' + title + "</span>" +
+          '<span class="course-list__meta">' + meta + "</span>" +
+          "</span></span></li>"
+        );
       }
 
       fetch("./data/courseware-index.json")
         .then(function (response) {
-          if (!response.ok) {
-            throw new Error("index missing");
-          }
+          if (!response.ok) throw new Error("index missing");
           return response.json();
         })
         .then(function (payload) {
           const featuredLessons = payload.featuredLessons || [];
           if (featuredLessons.length === 0) {
-            listElement.innerHTML =
-              '<li class="course-list__item"><span class="course-list__link course-list__link--static"><span class="course-list__title">暂无精选</span><span class="course-list__meta">请先运行 npm run catalog</span></span></li>';
+            listElement.innerHTML = staticItem("暂无精选", "请先运行 npm run catalog");
             return;
           }
           listElement.innerHTML = featuredLessons
@@ -468,23 +320,26 @@
                 ? '<div class="course-list__thumb"><img src="./' + lesson.thumbnail + '" alt="" loading="lazy" /></div>'
                 : '<div class="course-list__thumb" aria-hidden="true"></div>';
               return (
-                '<li class="course-list__item">' +
+                "<li>" +
                 '<a class="course-list__link" href="./' + lesson.path + '">' +
                 thumbHtml +
                 '<span class="course-list__copy">' +
                 '<span class="course-list__title">' + lesson.title + "</span>" +
                 '<span class="course-list__meta">' + lesson.meta + "</span>" +
-                "</span></a></li>"
+                "</span>" +
+                '<svg class="icon course-list__chevron" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>' +
+                "</a></li>"
               );
             })
             .join("");
         })
         .catch(function () {
-          listElement.innerHTML =
-            '<li class="course-list__item"><span class="course-list__link course-list__link--static"><span class="course-list__title">无法加载精选</span><span class="course-list__meta">请用静态服务打开，并生成 data/courseware-index.json</span></span></li>';
+          listElement.innerHTML = staticItem(
+            "无法加载精选",
+            "请用静态服务打开，并生成 data/courseware-index.json"
+          );
         });
     })();
   </script>
 </body>
 </html>
-

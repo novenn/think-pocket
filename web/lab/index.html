@@ -7,54 +7,61 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <style>
-    :root {
-      --brand-blue: #3b7ddd;
-      --ink: #2c3a4a;
-      --ink-muted: #5a6b7d;
-      --paper: #eef3f9;
-      --font-brand: "ZCOOL XiaoWei", "Noto Sans SC", sans-serif;
-      --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: var(--font-body);
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.6;
-    }
-    main {
-      width: min(100% - 40px, 720px);
-      margin: 64px auto;
-    }
-    .brand {
-      font-family: var(--font-brand);
-      font-size: 1.125rem;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .brand:hover { color: var(--brand-blue); }
-    h1 {
-      margin: 28px 0 12px;
-      font-size: 1.75rem;
-    }
-    p { color: var(--ink-muted); margin: 0 0 12px; max-width: 36em; }
-    .back {
-      display: inline-block;
-      margin-top: 28px;
-      color: var(--brand-blue);
+    .empty-panel {
+      margin-top: 24px;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--ink-muted);
+      max-width: 40em;
     }
   </style>
 </head>
 <body>
-  <main>
-    <a class="brand" href="../">思维口袋</a>
-    <h1>实验器材</h1>
-    <p>器材组件内容稍后放入此目录。首页入口已接通，避免空链。</p>
-    <a class="back" href="../">返回首页</a>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="icon-lab" viewBox="0 0 24 24" fill="none">
+      <path d="M9 3h6M10 3v6.2L5.4 17a3 3 0 0 0 2.5 4.6h8.2a3 3 0 0 0 2.5-4.6L13.9 9.2V3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24" fill="none">
+      <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="site-logo" href="../">
+        <img class="site-logo__mark" src="../assets/logo.png" alt="" width="32" height="32" />
+        思维口袋
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="../">
+          <svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg>
+          首页
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell page-top">
+    <div class="section__head" style="margin-bottom: 8px;">
+      <div class="section__icon" aria-hidden="true">
+        <svg><use href="#icon-lab"></use></svg>
+      </div>
+      <div>
+        <h1 class="page-top__title" style="margin:0;">实验器材</h1>
+        <p class="page-top__lead">课堂演示与探究用的器材组件说明。</p>
+      </div>
+    </div>
+    <div class="empty-panel">
+      器材组件内容稍后放入此目录。首页入口已接通，避免空链。
+    </div>
+    <p style="margin: 24px 0 56px;">
+      <a class="button button--ghost" href="../">返回首页</a>
+    </p>
   </main>
 </body>
 </html>
